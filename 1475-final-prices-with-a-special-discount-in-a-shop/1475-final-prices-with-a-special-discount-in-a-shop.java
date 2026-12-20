@@ -1,24 +1,16 @@
-
 class Solution {
     public int[] finalPrices(int[] prices) {
         int n = prices.length;
-        int[] answer = prices.clone();
 
-        Stack<Integer> stack = new Stack<>();
-
-        for (int i = n - 1; i >= 0; i--) {
-
-            while (!stack.isEmpty() && stack.peek() > prices[i]) {
-                stack.pop();
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (prices[j] <= prices[i]) {
+                    prices[i] -= prices[j];
+                    break;
+                }
             }
-
-            if (!stack.isEmpty()) {
-                answer[i] -= stack.peek();
-            }
-
-            stack.push(prices[i]);
         }
 
-        return answer;
+        return prices;
     }
 }
